@@ -1,0 +1,39 @@
+#You need to create and bind proper RBAC permissions for the ServiceAccount that your pipeline uses.
+
+#Create a ServiceAccount in the aksbootcamp namespace
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: aks-deployer
+  namespace: aksbootcamp
+
+##Create a Role with required permissions
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: aksbootcamp
+  name: aks-deployer-role
+rules:
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+##Bind the Role to the ServiceAccount
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: aks-deployer-rolebinding
+  namespace: aksbootcamp
+subjects:
+- kind: ServiceAccount
+  name: aks-deployer
+  namespace: aksbootcamp
+roleRef:
+  kind: Role
+  name: aks-deployer-role
+  apiGroup: rbac.authorization.k8s.io
