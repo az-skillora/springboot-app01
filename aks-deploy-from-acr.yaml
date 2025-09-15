@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: my-springboot-app
-        image: sora1989.azurecr.io/springboot-app:#{Build.BuildId}#
+        image: sora1989.azurecr.io/springboot-app.git:#{Build.BuildId}#
         imagePullPolicy: Always
         ports:
         - containerPort: 8085
